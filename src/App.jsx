@@ -1,15 +1,20 @@
 import { useState } from 'react'
+import DilSecimi from './components/DilSecimi'
 import Ozet from './components/Ozet'
 import TarifDetay from './components/TarifDetay'
 import TarifFormu from './components/TarifFormu'
 import TarifKarti from './components/TarifKarti'
+import { useLocalStorage } from './hooks/useLocalStorage'
 import { useTarifler } from './hooks/useTarifler'
+import { dildeGoster } from './utils/ceviriler'
 import { KATEGORILER } from './utils/sabitler'
 
 const kucult = (metin) => metin.toLocaleLowerCase('tr')
 
 export default function App() {
-  const { tarifler, durum, apidenYukle, kaydet, sil, favoriDegistir } = useTarifler()
+  const { tarifler: kayitlar, durum, apidenYukle, kaydet, sil, favoriDegistir } = useTarifler()
+  const [dil, setDil] = useLocalStorage('tarif-defteri-dil', 'tr')
+  const tarifler = kayitlar.map((t) => dildeGoster(t, dil))
   const [arama, setArama] = useState('')
   const [filtre, setFiltre] = useState('Tümü')
   // Açık pencere: null, { tur: 'detay', id } ya da { tur: 'form', id }
@@ -39,9 +44,12 @@ export default function App() {
     <>
       <header className="bg-patlican text-white">
         <div className="mx-auto max-w-6xl space-y-6 px-5 py-8">
-          <div>
-            <h1 className="text-4xl font-bold sm:text-5xl">Tarif Defteri</h1>
-            <p className="mt-2">Yeni tarifler keşfet, kendi tariflerini ekle ve sakla.</p>
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <h1 className="text-4xl font-bold sm:text-5xl">Tarif Defteri</h1>
+              <p className="mt-2">Yeni tarifler keşfet, kendi tariflerini ekle ve sakla.</p>
+            </div>
+            <DilSecimi dil={dil} dilSec={setDil} />
           </div>
           <Ozet tarifler={tarifler} />
         </div>

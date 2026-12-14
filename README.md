@@ -16,8 +16,9 @@ Uygulama ilk açıldığında TheMealDB servisinden 12 fotoğraflı tarif getiri
 - Favorilere ekleme
 - Toplam, API'den gelen, eklenen ve favori tarif sayıları
 - Bilgisayar ve telefon ekranına uyum
+- API'den gelen tarifleri Türkçe veya İngilizce okuma
 
-API'den gelen tarifler İngilizcedir.
+API tarifleri İngilizce verir. Türkçe karşılıkları `src/utils/ceviriler.js` dosyasındadır, yapılışlar kısaltılarak çevrilmiştir.
 
 <details>
 <summary>Telefon görünümü</summary>

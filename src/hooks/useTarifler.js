@@ -44,7 +44,10 @@ export function useTarifler() {
 
   function kaydet(tarif) {
     if (tarif.id) {
-      listeyiDegistir((liste) => liste.map((t) => (t.id === tarif.id ? { ...t, ...tarif } : t)))
+      // duzenlendi: çeviri, kullanıcının yazdığının üzerine gelmesin
+      listeyiDegistir((liste) =>
+        liste.map((t) => (t.id === tarif.id ? { ...t, ...tarif, duzenlendi: true } : t)),
+      )
     } else {
       const yeni = { ...tarif, id: crypto.randomUUID(), favori: false, kaynak: 'ben' }
       listeyiDegistir((liste) => [yeni, ...liste])

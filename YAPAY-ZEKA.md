@@ -11,6 +11,7 @@ Bu projede yapay zeka asistanı olarak **Claude** kullanıldı. Kodun tamamını
 | Yeni fikir | "Bu bağlantıdaki projeyi detaylıca incele ve benzer bir fikir sun." | Örnek CRUD uygulaması incelendi, Tarif Defteri önerildi ve onaylandı. |
 | Geliştirme | "React ile tarif defteri için kartlı bir arayüz yaz. Tarifler API'den gelsin, kullanıcı kendi tarifini ekleyip düzenleyip silebilsin, veriler LocalStorage'da saklansın." | Uygulamanın ilk sürümü yazıldı. |
 | Doğrulama | "Bu tarif defteri proje yönergesi doğrultusunda mı tasarlandı, detaylıca kontrol et." | Eksik maddeler belirlendi. |
+| Yeni özellik | "Tarif defterine Türkçe dil seçeneğini de ekler misin? Hem Türkçe hem İngilizce olsun." | 12 API tarifi çevrildi, Türkçe / English düğmesi eklendi. |
 
 **Çıkarılan ders:** Genel bir istem istenmeyen bir uygulamaya yol açtı. Örnek site verilip ne istendiği netleşince sonuç beklentiye uydu.
 
@@ -37,6 +38,6 @@ Bu projede yapay zeka asistanı olarak **Claude** kullanıldı. Kodun tamamını
 
 ## Bilinen sınırlar
 
-- API'den gelen tarifler İngilizce.
+- Dil seçeneği yalnızca API tariflerini değiştirir, menüler Türkçedir. Çevirileri Claude yaptı, bir aşçı kontrol etmedi.
 - Veriler yalnızca kullanılan tarayıcıda durur, başka cihaza taşınmaz.
 - Otomatik test yazılmadı, denemeler tarayıcıda yapıldı.

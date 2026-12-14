@@ -1,3 +1,5 @@
+import { CEVIRILER } from './ceviriler'
+
 // TheMealDB: ücretsiz tarif servisi (https://www.themealdb.com/api.php)
 const ADRES = 'https://www.themealdb.com/api/json/v1/1/search.php?s='
 const ARAMALAR = ['chicken', 'soup', 'salad', 'cake']
@@ -44,7 +46,11 @@ export async function tarifleriGetir() {
       const cevap = await fetch(ADRES + arama)
       if (!cevap.ok) throw new Error(`API hatası: ${cevap.status}`)
       const { meals } = await cevap.json()
-      return (meals ?? []).slice(0, ARAMA_BASINA).map((yemek) => donustur(yemek, arama))
+      const tarifler = (meals ?? []).map((yemek) => donustur(yemek, arama))
+      // Türkçe karşılığı olanlar öne alınır: API'nin sıralaması değişse de aynı tarifler gelir.
+      const cevrilenler = tarifler.filter((t) => CEVIRILER[t.id])
+      const digerleri = tarifler.filter((t) => !CEVIRILER[t.id])
+      return [...cevrilenler, ...digerleri].slice(0, ARAMA_BASINA)
     }),
   )
   // Aynı tarif iki aramada birden çıkarsa bir kez alınır.
