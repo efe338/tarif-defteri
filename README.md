@@ -2,6 +2,8 @@
 
 Yeni tarifler keşfedebileceğin, kendi tariflerini ekleyip saklayabileceğin bir web uygulaması. Yapay Zeka Destekli Web Geliştirme eğitiminin bitirme projesi olarak hazırlandı.
 
+**Canlı site:** https://tarif-defteri-m199.netlify.app
+
 ![Tarif Defteri ana ekranı](ekran-goruntuleri/masaustu.png)
 
 ## Proje açıklaması
